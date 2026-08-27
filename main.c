@@ -17,9 +17,8 @@ int main(int argc, char *argv[]) {
 
     auth_data.is_admin = 0;
 
-    // Vulnerabilidad: strcpy no comprueba la longitud del input antes de copiarlo.
-    // Esto permite sobreescribir la memoria adyacente (is_admin).
-    strcpy(auth_data.buffer, argv[1]);
+    // Mitigación: Se copia el contenido respetando el límite del buffer
+    snprintf(auth_data.buffer, sizeof(auth_data.buffer), "%s", argv[1]);
 
     printf("Contenido del buffer: %s\n", auth_data.buffer);
     printf("Valor de is_admin: %d\n", auth_data.is_admin);
